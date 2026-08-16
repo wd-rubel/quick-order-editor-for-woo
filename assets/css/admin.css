@@ -1,0 +1,510 @@
+/* ==========================================================================
+   WooCommerce Quick Order Editor — Admin Styles
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   Quick Edit button in order row actions
+   -------------------------------------------------------------------------- */
+.widefat .column-wc_actions a.button.wqoe-quick-edit {
+	color: #2271b1 !important;
+	background: #f0f6fc !important;
+	border-color: #2271b1 !important;
+	font-weight: 600 !important;
+	border-radius: 4px !important;
+	transition: background 0.18s ease, color 0.18s ease !important;
+
+	/* Override WooCommerce's icon-only button text hiding */
+	text-indent: 0 !important;
+	overflow: visible !important;
+	width: auto !important;
+	height: auto !important;
+	padding: 4px 8px !important;
+	display: inline-flex !important;
+	align-items: center !important;
+	gap: 4px !important;
+	white-space: nowrap !important;
+}
+
+/* Dashicons pencil / edit icon */
+.wc-action-button.wqoe-quick-edit::before,
+a.button.wc-action-button.wqoe-quick-edit::before {
+	font-family: dashicons !important;
+	content: "\f464" !important;
+	/* dashicons-edit pencil */
+	speak: never;
+	font-style: normal;
+	font-weight: 400;
+	font-variant: normal;
+	text-transform: none;
+	-webkit-font-smoothing: antialiased;
+	font-size: 14px !important;
+	line-height: 1 !important;
+	vertical-align: middle !important;
+	display: inline-block !important;
+	text-indent: 0 !important;
+	color: inherit !important;
+	margin: 0 !important;
+}
+
+.wc-action-button.wqoe-quick-edit:hover,
+a.button.wc-action-button.wqoe-quick-edit:hover {
+	background: #2271b1 !important;
+	color: #fff !important;
+}
+
+/* --------------------------------------------------------------------------
+   Overlay / backdrop
+   -------------------------------------------------------------------------- */
+.wqoe-overlay {
+	position: fixed;
+	inset: 0;
+	z-index: 99998;
+	background: rgba(0, 0, 0, 0.55);
+	display: flex;
+	align-items: flex-start;
+	justify-content: center;
+	padding: 24px 16px;
+	backdrop-filter: blur(2px);
+	overflow-y: auto;
+	animation: wqoeOverlayIn 0.2s ease;
+}
+
+@keyframes wqoeOverlayIn {
+	from {
+		opacity: 0;
+	}
+
+	to {
+		opacity: 1;
+	}
+}
+
+/* --------------------------------------------------------------------------
+   Modal panel
+   -------------------------------------------------------------------------- */
+.wqoe-modal {
+	position: relative;
+	background: #fff;
+	border-radius: 8px;
+	box-shadow: 0 8px 40px rgba(0, 0, 0, 0.22), 0 2px 8px rgba(0, 0, 0, 0.12);
+	width: 100%;
+	max-width: 960px;
+	display: flex;
+	flex-direction: column;
+	animation: wqoeModalIn 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
+	margin: auto;
+	/* vertically centres when content is short */
+}
+
+@keyframes wqoeModalIn {
+	from {
+		opacity: 0;
+		transform: translateY(-20px) scale(0.97);
+	}
+
+	to {
+		opacity: 1;
+		transform: translateY(0) scale(1);
+	}
+}
+
+/* --------------------------------------------------------------------------
+   Modal Header
+   -------------------------------------------------------------------------- */
+.wqoe-modal-header {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	padding: 16px 24px;
+	border-bottom: 1px solid #e0e4e8;
+	background: #fff;
+	border-radius: 8px 8px 0 0;
+	position: sticky;
+	top: 0;
+	z-index: 10;
+}
+
+.wqoe-modal-title {
+	margin: 0;
+	font-size: 1.1rem;
+	font-weight: 700;
+	color: #1d2327;
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	line-height: 1.3;
+}
+
+.wqoe-order-number {
+	display: inline-flex;
+	align-items: center;
+	background: #2271b1;
+	color: #fff;
+	font-size: 0.76rem;
+	font-weight: 600;
+	padding: 2px 10px;
+	border-radius: 100px;
+	letter-spacing: 0.02em;
+}
+
+.wqoe-close-btn {
+	background: none;
+	border: none;
+	cursor: pointer;
+	color: #787c82;
+	font-size: 1.1rem;
+	line-height: 1;
+	padding: 6px;
+	border-radius: 4px;
+	transition: color 0.15s ease, background 0.15s ease;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	flex-shrink: 0;
+}
+
+.wqoe-close-btn:hover {
+	color: #d63638;
+	background: #fef2f2;
+}
+
+/* --------------------------------------------------------------------------
+   Loading state
+   -------------------------------------------------------------------------- */
+.wqoe-loading {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 12px;
+	padding: 48px 24px;
+	color: #50575e;
+	font-size: 0.95rem;
+}
+
+.wqoe-spinner {
+	display: inline-block;
+	width: 20px;
+	height: 20px;
+	border: 3px solid #dde1e6;
+	border-top-color: #2271b1;
+	border-radius: 50%;
+	animation: wqoeSpin 0.7s linear infinite;
+	flex-shrink: 0;
+}
+
+@keyframes wqoeSpin {
+	to {
+		transform: rotate(360deg);
+	}
+}
+
+.wqoe-btn-save .wqoe-spinner {
+	width: 13px;
+	height: 13px;
+	border-width: 2px;
+	border-color: rgba(255, 255, 255, 0.35);
+	border-top-color: #fff;
+	margin-right: 5px;
+	vertical-align: middle;
+}
+
+/* --------------------------------------------------------------------------
+   Notice
+   -------------------------------------------------------------------------- */
+.wqoe-notice {
+	margin: 12px 24px 0;
+	padding: 11px 16px;
+	border-radius: 5px;
+	font-size: 0.88rem;
+	font-weight: 500;
+	display: flex;
+	align-items: flex-start;
+	gap: 9px;
+	line-height: 1.5;
+}
+
+.wqoe-notice.is-success {
+	background: #edfaef;
+	border: 1px solid #7ad77e;
+	color: #1a6e2a;
+}
+
+.wqoe-notice.is-error {
+	background: #fef2f2;
+	border: 1px solid #f87171;
+	color: #9b1c1c;
+}
+
+.wqoe-notice::before {
+	font-size: 1rem;
+	flex-shrink: 0;
+	margin-top: 1px;
+}
+
+.wqoe-notice.is-success::before {
+	content: "✓";
+}
+
+.wqoe-notice.is-error::before {
+	content: "✕";
+}
+
+/* --------------------------------------------------------------------------
+   Form wrapper
+   -------------------------------------------------------------------------- */
+.wqoe-form {
+	display: flex;
+	flex-direction: column;
+}
+
+/* --------------------------------------------------------------------------
+   Status bar
+   -------------------------------------------------------------------------- */
+.wqoe-status-bar {
+	padding: 16px 24px;
+	background: #f9fafb;
+	border-bottom: 1px solid #e8eaed;
+}
+
+.wqoe-status-bar .wqoe-field-group {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	margin: 0;
+}
+
+.wqoe-status-bar label {
+	font-size: 0.84rem;
+	font-weight: 700;
+	color: #1d2327;
+	white-space: nowrap;
+	flex-shrink: 0;
+}
+
+.wqoe-status-bar .wqoe-select {
+	max-width: 260px;
+	max-width: max-content !important;
+}
+
+/* --------------------------------------------------------------------------
+   Address two-column grid
+   -------------------------------------------------------------------------- */
+.wqoe-address-grid {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 0;
+	border-bottom: 1px solid #e8eaed;
+}
+
+@media (max-width: 700px) {
+	.wqoe-address-grid {
+		grid-template-columns: 1fr;
+	}
+}
+
+.wqoe-address-col {
+	padding: 20px 24px;
+	border-right: 1px solid #e8eaed;
+	display: flex;
+	flex-direction: column;
+	gap: 0;
+}
+
+.wqoe-address-col:last-child {
+	border-right: none;
+}
+
+/* --------------------------------------------------------------------------
+   Section header (title + copy button)
+   -------------------------------------------------------------------------- */
+.wqoe-section-header {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	margin-bottom: 14px;
+	gap: 10px;
+}
+
+.wqoe-section-title {
+	margin: 0;
+	font-size: 0.78rem;
+	font-weight: 700;
+	text-transform: uppercase;
+	letter-spacing: 0.07em;
+	color: #2271b1;
+}
+
+.wqoe-copy-btn {
+	background: none;
+	border: 1px solid #c3c4c7;
+	border-radius: 4px;
+	cursor: pointer;
+	font-size: 0.75rem;
+	color: #50575e;
+	padding: 3px 9px;
+	line-height: 1.5;
+	transition: border-color 0.15s, color 0.15s, background 0.15s;
+	white-space: nowrap;
+}
+
+.wqoe-copy-btn:hover {
+	border-color: #2271b1;
+	color: #2271b1;
+	background: #f0f6fc;
+}
+
+/* --------------------------------------------------------------------------
+   Field group
+   -------------------------------------------------------------------------- */
+.wqoe-field-group {
+	margin-bottom: 11px;
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+}
+
+.wqoe-field-group:last-child {
+	margin-bottom: 0;
+}
+
+.wqoe-field-group label {
+	font-size: 0.82rem;
+	font-weight: 600;
+	color: #3c434a;
+}
+
+/* --------------------------------------------------------------------------
+   Inner two-column row (first+last name, city+postcode)
+   -------------------------------------------------------------------------- */
+.wqoe-inner-row {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 0 10px;
+	margin-bottom: 11px;
+}
+
+.wqoe-inner-row .wqoe-field-group {
+	margin-bottom: 0;
+}
+
+/* --------------------------------------------------------------------------
+   Inputs, Selects, Textareas
+   -------------------------------------------------------------------------- */
+.wqoe-input,
+.wqoe-select,
+.wqoe-textarea {
+	width: 100%;
+	max-width: 100% !important;
+	padding: 7px 10px;
+	font-size: 0.875rem;
+	color: #1d2327;
+	background: #fff;
+	border: 1px solid #c3c4c7;
+	border-radius: 4px;
+	transition: border-color 0.18s ease, box-shadow 0.18s ease;
+	box-sizing: border-box;
+	font-family: inherit;
+	line-height: 1.5;
+}
+
+.wqoe-input:focus,
+.wqoe-select:focus,
+.wqoe-textarea:focus {
+	border-color: #2271b1;
+	box-shadow: 0 0 0 2px rgba(34, 113, 177, 0.18);
+	outline: none;
+}
+
+.wqoe-textarea {
+	resize: vertical;
+	min-height: 72px;
+}
+
+.wqoe-select {
+	appearance: none;
+	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' viewBox='0 0 24 24'%3E%3Cpath stroke='%23787c82' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+	background-repeat: no-repeat;
+	background-position: right 8px center;
+	padding-right: 32px;
+	cursor: pointer;
+}
+
+/* State wrapper — makes sure the dynamic select/input fills its container */
+#wqoe-billing-state-wrapper,
+#wqoe-shipping-state-wrapper {
+	display: block;
+}
+
+#wqoe-billing-state-wrapper .wqoe-input,
+#wqoe-billing-state-wrapper .wqoe-select,
+#wqoe-shipping-state-wrapper .wqoe-input,
+#wqoe-shipping-state-wrapper .wqoe-select {
+	width: 100%;
+	max-width: 100% !important;
+}
+
+/* --------------------------------------------------------------------------
+   Custom fields separator
+   -------------------------------------------------------------------------- */
+.wqoe-custom-separator {
+	border: none;
+	border-top: 1px dashed #e0e4e8;
+	margin: 12px 0;
+}
+
+.wqoe-required {
+	color: #d63638;
+}
+
+/* --------------------------------------------------------------------------
+   Note section
+   -------------------------------------------------------------------------- */
+.wqoe-note-section {
+	padding: 16px 24px;
+	background: #fafafa;
+	border-bottom: 1px solid #e8eaed;
+}
+
+.wqoe-note-section .wqoe-field-group {
+	margin: 0;
+}
+
+/* --------------------------------------------------------------------------
+   Modal Footer
+   -------------------------------------------------------------------------- */
+.wqoe-modal-footer {
+	display: flex;
+	align-items: center;
+	justify-content: flex-end;
+	gap: 10px;
+	padding: 14px 24px;
+	border-top: 1px solid #e0e4e8;
+	background: #f9fafb;
+	border-radius: 0 0 8px 8px;
+}
+
+.wqoe-btn-cancel {
+	color: #50575e !important;
+	border-color: #c3c4c7 !important;
+	background: #fff !important;
+	transition: background 0.15s ease, border-color 0.15s ease !important;
+}
+
+.wqoe-btn-cancel:hover {
+	background: #f6f7f7 !important;
+	border-color: #8c8f94 !important;
+}
+
+.wqoe-btn-save {
+	display: inline-flex;
+	align-items: center;
+	gap: 5px;
+	min-width: 120px;
+	justify-content: center;
+	transition: opacity 0.15s ease !important;
+}
+
+.wqoe-btn-save:disabled {
+	opacity: 0.65;
+	cursor: not-allowed;
+}
