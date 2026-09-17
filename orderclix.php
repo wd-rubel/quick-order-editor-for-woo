@@ -66,6 +66,19 @@ function oclxoew_missing_woocommerce_notice() {
  * Initialise the plugin after all plugins are loaded.
  * This ensures WooCommerce is available before we proceed.
  */
+// Initialize the plugin
+function orderclix_init_tracker() {
+
+    if ( ! class_exists( 'Appsero\Client' ) ) {
+        require_once OCLXOEW_PATH . 'includes/opt-in/Client.php';
+    }
+
+    $client = new Appsero\Client( '66889afa-bb32-4fbd-8f7a-ba3f0e5dd52b', 'OrderClix - Easy order editor For WooCommerce', __FILE__ );
+
+    // Active insights
+    $client->insights()->init();
+
+}
 function oclxoew_init() {
 	if ( ! oclxoew_check_woocommerce() ) {
 		return;
@@ -75,6 +88,11 @@ function oclxoew_init() {
 	require_once OCLXOEW_PATH . 'includes/class-plugin.php';
 	require_once OCLXOEW_PATH . 'includes/class-admin.php';
 	require_once OCLXOEW_PATH . 'includes/class-ajax.php';
+
+	// run tracker only admin 
+	if(is_admin()){
+		orderclix_init_tracker();
+	}
 
 	// Boot the plugin.
 	OCLXOEW_Plugin::instance();
