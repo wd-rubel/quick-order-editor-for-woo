@@ -10,37 +10,37 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /**
- * Class WQOE_Plugin
+ * Class OCLXOEW_Plugin
  *
  * Singleton that wires together the Admin and Ajax components.
  */
-class WQOE_Plugin {
+class OCLXOEW_Plugin {
 
 	/**
 	 * Single instance of this class.
 	 *
-	 * @var WQOE_Plugin|null
+	 * @var OCLXOEW_Plugin|null
 	 */
 	private static $instance = null;
 
 	/**
 	 * Admin component.
 	 *
-	 * @var WQOE_Admin
+	 * @var OCLXOEW_Admin
 	 */
 	public $admin;
 
 	/**
 	 * Ajax component.
 	 *
-	 * @var WQOE_Ajax
+	 * @var OCLXOEW_Ajax
 	 */
 	public $ajax;
 
 	/**
 	 * Return (or create) the single instance.
 	 *
-	 * @return WQOE_Plugin
+	 * @return OCLXOEW_Plugin
 	 */
 	public static function instance() {
 		if ( null === self::$instance ) {
@@ -53,8 +53,8 @@ class WQOE_Plugin {
 	 * Constructor — private so only instance() can create objects.
 	 */
 	private function __construct() {
-		$this->admin = new WQOE_Admin();
-		$this->ajax  = new WQOE_Ajax();
+		$this->admin = new OCLXOEW_Admin();
+		$this->ajax  = new OCLXOEW_Ajax();
 	}
 
 	/**
@@ -66,6 +66,6 @@ class WQOE_Plugin {
 	 * Prevent unserializing the singleton.
 	 */
 	public function __wakeup() {
-		_doing_it_wrong( __FUNCTION__, esc_html__( 'Cannot unserialize singleton.', 'quick-order-editor-for-woo' ), '1.0.0' );
+		_doing_it_wrong( __FUNCTION__, esc_html__( 'Cannot unserialize singleton.', 'orderclix' ), '1.0.0' );
 	}
 }

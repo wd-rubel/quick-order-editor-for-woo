@@ -10,13 +10,13 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /**
- * Class WQOE_Ajax
+ * Class OCLXOEW_Ajax
  *
  * Registers and handles two AJAX actions:
- *  - wqoe_load_order   : Fetch order data for the modal.
- *  - wqoe_update_order : Save edited order data.
+ *  - oclxoew_load_order   : Fetch order data for the modal.
+ *  - oclxoew_update_order : Save edited order data.
  */
-class WQOE_Ajax {
+class OCLXOEW_Ajax {
 
 	/**
 	 * Standard billing fields — used to detect custom fields.
@@ -45,8 +45,8 @@ class WQOE_Ajax {
 	 * Constructor — register AJAX hooks.
 	 */
 	public function __construct() {
-		add_action( 'wp_ajax_wqoe_load_order', array( $this, 'ajax_load_order' ) );
-		add_action( 'wp_ajax_wqoe_update_order', array( $this, 'ajax_update_order' ) );
+		add_action( 'wp_ajax_oclxoew_load_order', array( $this, 'ajax_load_order' ) );
+		add_action( 'wp_ajax_oclxoew_update_order', array( $this, 'ajax_update_order' ) );
 	}
 
 	// =========================================================================
@@ -57,16 +57,16 @@ class WQOE_Ajax {
 	 * Verify nonce and capability. Exits with JSON error on failure.
 	 */
 	private function verify_request() {
-		if ( ! check_ajax_referer( 'wqoe_order_editor', 'nonce', false ) ) {
+		if ( ! check_ajax_referer( 'oclxoew_order_editor', 'nonce', false ) ) {
 			wp_send_json_error(
-				array( 'message' => __( 'Security check failed.', 'quick-order-editor-for-woo' ) ),
+				array( 'message' => __( 'Security check failed.', 'orderclix' ) ),
 				403
 			);
 		}
 
 		if ( ! current_user_can( 'edit_shop_orders' ) ) {
 			wp_send_json_error(
-				array( 'message' => __( 'You do not have permission to edit orders.', 'quick-order-editor-for-woo' ) ),
+				array( 'message' => __( 'You do not have permission to edit orders.', 'orderclix' ) ),
 				403
 			);
 		}
@@ -82,7 +82,7 @@ class WQOE_Ajax {
 
 		if ( ! $order_id ) {
 			wp_send_json_error(
-				array( 'message' => __( 'Invalid order ID.', 'quick-order-editor-for-woo' ) ),
+				array( 'message' => __( 'Invalid order ID.', 'orderclix' ) ),
 				400
 			);
 		}
@@ -91,7 +91,7 @@ class WQOE_Ajax {
 
 		if ( ! $order || ! ( $order instanceof WC_Order ) ) {
 			wp_send_json_error(
-				array( 'message' => __( 'Order not found.', 'quick-order-editor-for-woo' ) ),
+				array( 'message' => __( 'Order not found.', 'orderclix' ) ),
 				404
 			);
 		}
@@ -137,7 +137,7 @@ class WQOE_Ajax {
 	// =========================================================================
 
 	/**
-	 * AJAX handler: wqoe_load_order
+	 * AJAX handler: oclxoew_load_order
 	 *
 	 * Returns full order data as JSON for the Quick Edit modal.
 	 */
@@ -190,7 +190,7 @@ class WQOE_Ajax {
 	// =========================================================================
 
 	/**
-	 * AJAX handler: wqoe_update_order
+	 * AJAX handler: oclxoew_update_order
 	 *
 	 * Validates, sanitizes, and saves all edited order fields.
 	 */
@@ -248,7 +248,7 @@ class WQOE_Ajax {
 			$status_with_prefix = 'wc-' . $status;
 			if ( ! in_array( $status_with_prefix, $valid_statuses, true ) && ! in_array( $status, $valid_statuses, true ) ) {
 				wp_send_json_error(
-					array( 'message' => __( 'Invalid order status.', 'quick-order-editor-for-woo' ) ),
+					array( 'message' => __( 'Invalid order status.', 'orderclix' ) ),
 					422
 				);
 			}
@@ -257,7 +257,7 @@ class WQOE_Ajax {
 		// Validate billing email.
 		if ( ! empty( $billing['email'] ) && ! is_email( $billing['email'] ) ) {
 			wp_send_json_error(
-				array( 'message' => __( 'Invalid billing email address.', 'quick-order-editor-for-woo' ) ),
+				array( 'message' => __( 'Invalid billing email address.', 'orderclix' ) ),
 				422
 			);
 		}
@@ -330,7 +330,7 @@ class WQOE_Ajax {
 			$order->save();
 		} catch ( Exception $e ) {
 			wp_send_json_error(
-				array( 'message' => __( 'Could not save the order. Please try again.', 'quick-order-editor-for-woo' ) ),
+				array( 'message' => __( 'Could not save the order. Please try again.', 'orderclix' ) ),
 				500
 			);
 		}
@@ -344,7 +344,7 @@ class WQOE_Ajax {
 
 		wp_send_json_success(
 			array(
-				'message'      => __( 'Order updated successfully.', 'quick-order-editor-for-woo' ),
+				'message'      => __( 'Order updated successfully.', 'orderclix' ),
 				'order_id'     => $order->get_id(),
 				'status'       => $order->get_status(),
 				'status_label' => $status_label,

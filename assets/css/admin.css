@@ -5,7 +5,7 @@
 /* --------------------------------------------------------------------------
    Quick Edit button in order row actions
    -------------------------------------------------------------------------- */
-.widefat .column-wc_actions a.button.wqoe-quick-edit {
+.widefat .column-wc_actions a.button.oclxoew-quick-edit {
 	color: #2271b1 !important;
 	background: #f0f6fc !important;
 	border-color: #2271b1 !important;
@@ -26,8 +26,8 @@
 }
 
 /* Dashicons pencil / edit icon */
-.wc-action-button.wqoe-quick-edit::before,
-a.button.wc-action-button.wqoe-quick-edit::before {
+.wc-action-button.oclxoew-quick-edit::before,
+a.button.wc-action-button.oclxoew-quick-edit::before {
 	font-family: dashicons !important;
 	content: "\f464" !important;
 	/* dashicons-edit pencil */
@@ -46,8 +46,8 @@ a.button.wc-action-button.wqoe-quick-edit::before {
 	margin: 0 !important;
 }
 
-.wc-action-button.wqoe-quick-edit:hover,
-a.button.wc-action-button.wqoe-quick-edit:hover {
+.wc-action-button.oclxoew-quick-edit:hover,
+a.button.wc-action-button.oclxoew-quick-edit:hover {
 	background: #2271b1 !important;
 	color: #fff !important;
 }
@@ -55,7 +55,7 @@ a.button.wc-action-button.wqoe-quick-edit:hover {
 /* --------------------------------------------------------------------------
    Overlay / backdrop
    -------------------------------------------------------------------------- */
-.wqoe-overlay {
+.oclxoew-overlay {
 	position: fixed;
 	inset: 0;
 	z-index: 99998;
@@ -66,10 +66,10 @@ a.button.wc-action-button.wqoe-quick-edit:hover {
 	padding: 24px 16px;
 	backdrop-filter: blur(2px);
 	overflow-y: auto;
-	animation: wqoeOverlayIn 0.2s ease;
+	animation: oclxoewOverlayIn 0.2s ease;
 }
 
-@keyframes wqoeOverlayIn {
+@keyframes oclxoewOverlayIn {
 	from {
 		opacity: 0;
 	}
@@ -82,7 +82,7 @@ a.button.wc-action-button.wqoe-quick-edit:hover {
 /* --------------------------------------------------------------------------
    Modal panel
    -------------------------------------------------------------------------- */
-.wqoe-modal {
+.oclxoew-modal {
 	position: relative;
 	background: #fff;
 	border-radius: 8px;
@@ -91,12 +91,12 @@ a.button.wc-action-button.wqoe-quick-edit:hover {
 	max-width: 960px;
 	display: flex;
 	flex-direction: column;
-	animation: wqoeModalIn 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
+	animation: oclxoewModalIn 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
 	margin: auto;
 	/* vertically centres when content is short */
 }
 
-@keyframes wqoeModalIn {
+@keyframes oclxoewModalIn {
 	from {
 		opacity: 0;
 		transform: translateY(-20px) scale(0.97);
@@ -111,7 +111,7 @@ a.button.wc-action-button.wqoe-quick-edit:hover {
 /* --------------------------------------------------------------------------
    Modal Header
    -------------------------------------------------------------------------- */
-.wqoe-modal-header {
+.oclxoew-modal-header {
 	display: flex;
 	align-items: center;
 	justify-content: space-between;
@@ -124,7 +124,7 @@ a.button.wc-action-button.wqoe-quick-edit:hover {
 	z-index: 10;
 }
 
-.wqoe-modal-title {
+.oclxoew-modal-title {
 	margin: 0;
 	font-size: 1.1rem;
 	font-weight: 700;
@@ -135,7 +135,7 @@ a.button.wc-action-button.wqoe-quick-edit:hover {
 	line-height: 1.3;
 }
 
-.wqoe-order-number {
+.oclxoew-order-number {
 	display: inline-flex;
 	align-items: center;
 	background: #2271b1;
@@ -147,7 +147,7 @@ a.button.wc-action-button.wqoe-quick-edit:hover {
 	letter-spacing: 0.02em;
 }
 
-.wqoe-close-btn {
+.oclxoew-close-btn {
 	background: none;
 	border: none;
 	cursor: pointer;
@@ -163,7 +163,7 @@ a.button.wc-action-button.wqoe-quick-edit:hover {
 	flex-shrink: 0;
 }
 
-.wqoe-close-btn:hover {
+.oclxoew-close-btn:hover {
 	color: #d63638;
 	background: #fef2f2;
 }
@@ -171,7 +171,7 @@ a.button.wc-action-button.wqoe-quick-edit:hover {
 /* --------------------------------------------------------------------------
    Loading state
    -------------------------------------------------------------------------- */
-.wqoe-loading {
+.oclxoew-loading {
 	display: flex;
 	align-items: center;
 	justify-content: center;
@@ -181,24 +181,24 @@ a.button.wc-action-button.wqoe-quick-edit:hover {
 	font-size: 0.95rem;
 }
 
-.wqoe-spinner {
+.oclxoew-spinner {
 	display: inline-block;
 	width: 20px;
 	height: 20px;
 	border: 3px solid #dde1e6;
 	border-top-color: #2271b1;
 	border-radius: 50%;
-	animation: wqoeSpin 0.7s linear infinite;
+	animation: oclxoewSpin 0.7s linear infinite;
 	flex-shrink: 0;
 }
 
-@keyframes wqoeSpin {
+@keyframes oclxoewSpin {
 	to {
 		transform: rotate(360deg);
 	}
 }
 
-.wqoe-btn-save .wqoe-spinner {
+.oclxoew-btn-save .oclxoew-spinner {
 	width: 13px;
 	height: 13px;
 	border-width: 2px;
@@ -211,7 +211,7 @@ a.button.wc-action-button.wqoe-quick-edit:hover {
 /* --------------------------------------------------------------------------
    Notice
    -------------------------------------------------------------------------- */
-.wqoe-notice {
+.oclxoew-notice {
 	margin: 12px 24px 0;
 	padding: 11px 16px;
 	border-radius: 5px;
@@ -223,36 +223,36 @@ a.button.wc-action-button.wqoe-quick-edit:hover {
 	line-height: 1.5;
 }
 
-.wqoe-notice.is-success {
+.oclxoew-notice.is-success {
 	background: #edfaef;
 	border: 1px solid #7ad77e;
 	color: #1a6e2a;
 }
 
-.wqoe-notice.is-error {
+.oclxoew-notice.is-error {
 	background: #fef2f2;
 	border: 1px solid #f87171;
 	color: #9b1c1c;
 }
 
-.wqoe-notice::before {
+.oclxoew-notice::before {
 	font-size: 1rem;
 	flex-shrink: 0;
 	margin-top: 1px;
 }
 
-.wqoe-notice.is-success::before {
+.oclxoew-notice.is-success::before {
 	content: "✓";
 }
 
-.wqoe-notice.is-error::before {
+.oclxoew-notice.is-error::before {
 	content: "✕";
 }
 
 /* --------------------------------------------------------------------------
    Form wrapper
    -------------------------------------------------------------------------- */
-.wqoe-form {
+.oclxoew-form {
 	display: flex;
 	flex-direction: column;
 }
@@ -260,20 +260,20 @@ a.button.wc-action-button.wqoe-quick-edit:hover {
 /* --------------------------------------------------------------------------
    Status bar
    -------------------------------------------------------------------------- */
-.wqoe-status-bar {
+.oclxoew-status-bar {
 	padding: 16px 24px;
 	background: #f9fafb;
 	border-bottom: 1px solid #e8eaed;
 }
 
-.wqoe-status-bar .wqoe-field-group {
+.oclxoew-status-bar .oclxoew-field-group {
 	display: flex;
 	align-items: center;
 	gap: 12px;
 	margin: 0;
 }
 
-.wqoe-status-bar label {
+.oclxoew-status-bar label {
 	font-size: 0.84rem;
 	font-weight: 700;
 	color: #1d2327;
@@ -281,7 +281,7 @@ a.button.wc-action-button.wqoe-quick-edit:hover {
 	flex-shrink: 0;
 }
 
-.wqoe-status-bar .wqoe-select {
+.oclxoew-status-bar .oclxoew-select {
 	max-width: 260px;
 	max-width: max-content !important;
 }
@@ -289,7 +289,7 @@ a.button.wc-action-button.wqoe-quick-edit:hover {
 /* --------------------------------------------------------------------------
    Address two-column grid
    -------------------------------------------------------------------------- */
-.wqoe-address-grid {
+.oclxoew-address-grid {
 	display: grid;
 	grid-template-columns: 1fr 1fr;
 	gap: 0;
@@ -297,12 +297,12 @@ a.button.wc-action-button.wqoe-quick-edit:hover {
 }
 
 @media (max-width: 700px) {
-	.wqoe-address-grid {
+	.oclxoew-address-grid {
 		grid-template-columns: 1fr;
 	}
 }
 
-.wqoe-address-col {
+.oclxoew-address-col {
 	padding: 20px 24px;
 	border-right: 1px solid #e8eaed;
 	display: flex;
@@ -310,14 +310,14 @@ a.button.wc-action-button.wqoe-quick-edit:hover {
 	gap: 0;
 }
 
-.wqoe-address-col:last-child {
+.oclxoew-address-col:last-child {
 	border-right: none;
 }
 
 /* --------------------------------------------------------------------------
    Section header (title + copy button)
    -------------------------------------------------------------------------- */
-.wqoe-section-header {
+.oclxoew-section-header {
 	display: flex;
 	align-items: center;
 	justify-content: space-between;
@@ -325,7 +325,7 @@ a.button.wc-action-button.wqoe-quick-edit:hover {
 	gap: 10px;
 }
 
-.wqoe-section-title {
+.oclxoew-section-title {
 	margin: 0;
 	font-size: 0.78rem;
 	font-weight: 700;
@@ -334,7 +334,7 @@ a.button.wc-action-button.wqoe-quick-edit:hover {
 	color: #2271b1;
 }
 
-.wqoe-copy-btn {
+.oclxoew-copy-btn {
 	background: none;
 	border: 1px solid #c3c4c7;
 	border-radius: 4px;
@@ -347,7 +347,7 @@ a.button.wc-action-button.wqoe-quick-edit:hover {
 	white-space: nowrap;
 }
 
-.wqoe-copy-btn:hover {
+.oclxoew-copy-btn:hover {
 	border-color: #2271b1;
 	color: #2271b1;
 	background: #f0f6fc;
@@ -356,18 +356,18 @@ a.button.wc-action-button.wqoe-quick-edit:hover {
 /* --------------------------------------------------------------------------
    Field group
    -------------------------------------------------------------------------- */
-.wqoe-field-group {
+.oclxoew-field-group {
 	margin-bottom: 11px;
 	display: flex;
 	flex-direction: column;
 	gap: 4px;
 }
 
-.wqoe-field-group:last-child {
+.oclxoew-field-group:last-child {
 	margin-bottom: 0;
 }
 
-.wqoe-field-group label {
+.oclxoew-field-group label {
 	font-size: 0.82rem;
 	font-weight: 600;
 	color: #3c434a;
@@ -376,23 +376,23 @@ a.button.wc-action-button.wqoe-quick-edit:hover {
 /* --------------------------------------------------------------------------
    Inner two-column row (first+last name, city+postcode)
    -------------------------------------------------------------------------- */
-.wqoe-inner-row {
+.oclxoew-inner-row {
 	display: grid;
 	grid-template-columns: 1fr 1fr;
 	gap: 0 10px;
 	margin-bottom: 11px;
 }
 
-.wqoe-inner-row .wqoe-field-group {
+.oclxoew-inner-row .oclxoew-field-group {
 	margin-bottom: 0;
 }
 
 /* --------------------------------------------------------------------------
    Inputs, Selects, Textareas
    -------------------------------------------------------------------------- */
-.wqoe-input,
-.wqoe-select,
-.wqoe-textarea {
+.oclxoew-input,
+.oclxoew-select,
+.oclxoew-textarea {
 	width: 100%;
 	max-width: 100% !important;
 	padding: 7px 10px;
@@ -407,20 +407,20 @@ a.button.wc-action-button.wqoe-quick-edit:hover {
 	line-height: 1.5;
 }
 
-.wqoe-input:focus,
-.wqoe-select:focus,
-.wqoe-textarea:focus {
+.oclxoew-input:focus,
+.oclxoew-select:focus,
+.oclxoew-textarea:focus {
 	border-color: #2271b1;
 	box-shadow: 0 0 0 2px rgba(34, 113, 177, 0.18);
 	outline: none;
 }
 
-.wqoe-textarea {
+.oclxoew-textarea {
 	resize: vertical;
 	min-height: 72px;
 }
 
-.wqoe-select {
+.oclxoew-select {
 	appearance: none;
 	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' viewBox='0 0 24 24'%3E%3Cpath stroke='%23787c82' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
 	background-repeat: no-repeat;
@@ -430,15 +430,15 @@ a.button.wc-action-button.wqoe-quick-edit:hover {
 }
 
 /* State wrapper — makes sure the dynamic select/input fills its container */
-#wqoe-billing-state-wrapper,
-#wqoe-shipping-state-wrapper {
+#oclxoew-billing-state-wrapper,
+#oclxoew-shipping-state-wrapper {
 	display: block;
 }
 
-#wqoe-billing-state-wrapper .wqoe-input,
-#wqoe-billing-state-wrapper .wqoe-select,
-#wqoe-shipping-state-wrapper .wqoe-input,
-#wqoe-shipping-state-wrapper .wqoe-select {
+#oclxoew-billing-state-wrapper .oclxoew-input,
+#oclxoew-billing-state-wrapper .oclxoew-select,
+#oclxoew-shipping-state-wrapper .oclxoew-input,
+#oclxoew-shipping-state-wrapper .oclxoew-select {
 	width: 100%;
 	max-width: 100% !important;
 }
@@ -446,33 +446,33 @@ a.button.wc-action-button.wqoe-quick-edit:hover {
 /* --------------------------------------------------------------------------
    Custom fields separator
    -------------------------------------------------------------------------- */
-.wqoe-custom-separator {
+.oclxoew-custom-separator {
 	border: none;
 	border-top: 1px dashed #e0e4e8;
 	margin: 12px 0;
 }
 
-.wqoe-required {
+.oclxoew-required {
 	color: #d63638;
 }
 
 /* --------------------------------------------------------------------------
    Note section
    -------------------------------------------------------------------------- */
-.wqoe-note-section {
+.oclxoew-note-section {
 	padding: 16px 24px;
 	background: #fafafa;
 	border-bottom: 1px solid #e8eaed;
 }
 
-.wqoe-note-section .wqoe-field-group {
+.oclxoew-note-section .oclxoew-field-group {
 	margin: 0;
 }
 
 /* --------------------------------------------------------------------------
    Modal Footer
    -------------------------------------------------------------------------- */
-.wqoe-modal-footer {
+.oclxoew-modal-footer {
 	display: flex;
 	align-items: center;
 	justify-content: flex-end;
@@ -483,19 +483,19 @@ a.button.wc-action-button.wqoe-quick-edit:hover {
 	border-radius: 0 0 8px 8px;
 }
 
-.wqoe-btn-cancel {
+.oclxoew-btn-cancel {
 	color: #50575e !important;
 	border-color: #c3c4c7 !important;
 	background: #fff !important;
 	transition: background 0.15s ease, border-color 0.15s ease !important;
 }
 
-.wqoe-btn-cancel:hover {
+.oclxoew-btn-cancel:hover {
 	background: #f6f7f7 !important;
 	border-color: #8c8f94 !important;
 }
 
-.wqoe-btn-save {
+.oclxoew-btn-save {
 	display: inline-flex;
 	align-items: center;
 	gap: 5px;
@@ -504,7 +504,7 @@ a.button.wc-action-button.wqoe-quick-edit:hover {
 	transition: opacity 0.15s ease !important;
 }
 
-.wqoe-btn-save:disabled {
+.oclxoew-btn-save:disabled {
 	opacity: 0.65;
 	cursor: not-allowed;
 }

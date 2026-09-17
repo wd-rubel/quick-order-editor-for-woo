@@ -1,8 +1,8 @@
-=== Quick Order Editor for WooCommerce ===
-Contributors:      yourname
+=== OrderClix - Easy order editor For WooCommerce ===
+Contributors:      arsyntax
 Tags:              woocommerce, orders, quick edit, admin
 Requires at least: 6.0
-Tested up to:      7.0
+Tested up to:      7.1
 Requires PHP:      7.4
 Stable tag:        1.0.0
 License:           GPL-2.0-or-later
@@ -12,7 +12,7 @@ Quickly edit WooCommerce order details directly from the orders list without ope
 
 == Description ==
 
-Quick Order Editor for WooCommerce adds a **Quick Edit** action to each order row in the WooCommerce Orders list. Clicking it opens a clean modal where you can instantly update:
+OrderClix - Easy order editor For WooCommerce adds a **Quick Edit** action to each order row in the WooCommerce Orders list. Clicking it opens a clean modal where you can instantly update:
 
 * Order Status
 * Billing Phone
@@ -35,7 +35,7 @@ All changes are saved via AJAX — no full page reload required.
 
 == Installation ==
 
-1. Upload the `quick-order-editor-for-woo` folder to the `/wp-content/plugins/` directory.
+1. Upload the `orderclix` folder to the `/wp-content/plugins/` directory.
 2. Activate the plugin through the **Plugins** screen in WordPress Admin.
 3. Navigate to **WooCommerce → Orders**.
 4. Click **Quick Edit** on any order row to open the Quick Edit modal.
